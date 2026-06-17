@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 2 — Mapping the Three Types onto Obsidian</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #faf9f7;
+      --ink: #1a1a18;
+      --ink-light: #555550;
+      --accent: #2a5caa;
+      --accent-light: #eef3fb;
+      --rule: #d8d5cf;
+      --success-bg: #eef6ee;
+      --success: #2d6a2d;
+      --error-bg: #fdeeed;
+      --error: #8b1a1a;
+      --tag-fleeting: #f5e9c8;
+      --tag-literature: #d6eaf0;
+      --tag-permanent: #dceedd;
+      --tag-moc: #e8d8f5;
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      --mono: 'Courier New', Courier, monospace;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 18px;
+      line-height: 1.75;
+      padding: 0 1rem;
+    }
+
+    .page {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 4rem 0 6rem;
+    }
+
+    /* ── Header ── */
+    .lesson-meta {
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: normal;
+      line-height: 1.25;
+      margin-bottom: 0.25rem;
+    }
+
+    .subtitle {
+      font-style: italic;
+      color: var(--ink-light);
+      margin-bottom: 2.5rem;
+      font-size: 1.05rem;
+    }
+
+    hr { border: none; border-top: 1px solid var(--rule); margin: 2.5rem 0; }
+
+    /* ── Typography ── */
+    h2 {
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      margin: 2.5rem 0 0.75rem;
+    }
+
+    p { margin-bottom: 1.25rem; }
+
+    a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    a:hover { text-decoration-thickness: 2px; }
+
+    /* ── Pull quote ── */
+    blockquote {
+      border-left: 3px solid var(--accent);
+      margin: 1.75rem 0;
+      padding: 0.5rem 0 0.5rem 1.25rem;
+      color: var(--ink-light);
+      font-style: italic;
+    }
+
+    /* ── Recap box ── */
+    .recap {
+      background: var(--accent-light);
+      border: 1px solid #c5d8f5;
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+    }
+
+    .recap h2 { margin-top: 0; color: var(--accent); }
+
+    /* ── Folder tree ── */
+    .tree {
+      font-family: var(--mono);
+      font-size: 0.86rem;
+      background: #fff;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 1rem 1.25rem;
+      line-height: 1.9;
+      overflow-x: auto;
+      white-space: pre;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .tree .annotation {
+      font-family: var(--sans);
+      color: var(--ink-light);
+      font-style: italic;
+    }
+
+    /* ── Note type cards (reused) ── */
+    .note-cards {
+      display: grid;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .note-card {
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 1.1rem 1.25rem;
+      background: #fff;
+    }
+
+    .note-card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .note-tag {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.5rem;
+      border-radius: 3px;
+    }
+
+    .tag-fleeting { background: var(--tag-fleeting); color: #6b5000; }
+    .tag-literature { background: var(--tag-literature); color: #1a4a5c; }
+    .tag-permanent { background: var(--tag-permanent); color: #1e4d20; }
+    .tag-moc { background: var(--tag-moc); color: #3d1a5c; }
+
+    .note-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: var(--sans);
+    }
+
+    .note-card p {
+      font-size: 0.92rem;
+      color: var(--ink-light);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .note-card .example, .note-card pre {
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      font-family: var(--mono);
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 0.5rem 0.75rem;
+      color: var(--ink);
+      line-height: 1.5;
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+
+    /* ── MOC example ── */
+    .moc-example {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      background: #fff;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 1rem 1.25rem;
+      line-height: 1.8;
+      white-space: pre-wrap;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .moc-example .heading { color: var(--accent); font-weight: bold; }
+    .moc-example .link { color: #1e4d20; }
+    .moc-example .output { color: #6b5000; }
+
+    /* ── Quiz ── */
+    .quiz {
+      background: var(--accent-light);
+      border: 1px solid #c5d8f5;
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .quiz h2 {
+      color: var(--accent);
+      margin-top: 0;
+    }
+
+    .quiz-question {
+      margin-bottom: 1.5rem;
+    }
+
+    .quiz-question:last-of-type { margin-bottom: 0; }
+
+    .quiz-q {
+      font-family: var(--sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      color: var(--ink);
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 0.4rem;
+    }
+
+    .quiz-option {
+      display: block;
+      font-family: var(--sans);
+      font-size: 0.88rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 5px;
+      border: 1px solid #c5d8f5;
+      background: #fff;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.12s, border-color 0.12s;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .quiz-option:hover { background: #e3edfb; border-color: var(--accent); }
+
+    .quiz-option.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+      font-weight: 600;
+      cursor: default;
+    }
+
+    .quiz-option.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+      cursor: default;
+    }
+
+    .quiz-option.disabled { cursor: default; }
+
+    .quiz-feedback {
+      display: none;
+      margin-top: 0.6rem;
+      font-family: var(--sans);
+      font-size: 0.84rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 4px;
+    }
+
+    .quiz-feedback.correct {
+      display: block;
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .quiz-feedback.wrong {
+      display: block;
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    /* ── Primary source box ── */
+    .source-box {
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 1.1rem 1.25rem;
+      background: #fff;
+      margin: 1.5rem 0;
+    }
+
+    .source-box-label {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      margin-bottom: 0.4rem;
+    }
+
+    .source-box p { font-size: 0.9rem; color: var(--ink-light); margin: 0.3rem 0 0; line-height: 1.55; }
+
+    .ref-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      background: #fff;
+      border: 1px solid var(--rule);
+      border-radius: 5px;
+      padding: 0.5rem 0.9rem;
+      text-decoration: none;
+      margin: 0.5rem 0 1.5rem;
+    }
+
+    .ref-link:hover { border-color: var(--accent); }
+
+    /* ── Ask the teacher ── */
+    .ask-teacher {
+      background: #fff8ec;
+      border: 1px solid #e8d8a8;
+      border-radius: 6px;
+      padding: 1rem 1.25rem;
+      margin: 2rem 0 0;
+      font-family: var(--sans);
+      font-size: 0.88rem;
+      color: #5c4a00;
+    }
+
+    .ask-teacher strong { color: #3a2f00; }
+
+    /* ── Footer nav ── */
+    .lesson-nav {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule);
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      color: var(--ink-light);
+    }
+
+    @media print {
+      .quiz-option:hover { background: #fff; border-color: #c5d8f5; }
+      body { font-size: 14px; }
+      .page { padding: 1rem 0; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <p class="lesson-meta">Lesson 2 of ? &nbsp;·&nbsp; Effective Learning &amp; Note-Taking</p>
+  <h1>Mapping the Three Types onto Obsidian</h1>
+  <p class="subtitle">Folders answer "where". Tags and links answer "what". Get this right, and your vault becomes an output machine.</p>
+
+  <hr>
+
+  <h2>Quick recall — before we move on</h2>
+
+  <div class="recap">
+    <h2>From Lesson 1</h2>
+    <p style="margin-bottom: 0.5rem;">Before introducing anything new: which of the three note types — <strong>fleeting</strong>, <strong>literature</strong>, or <strong>permanent</strong> — is the only one that should ever contain more than one idea, since it's just a temporary holding pen?</p>
+    <p style="font-size: 0.85rem; color: var(--ink-light); margin-bottom: 0;">Hold that answer in your head — the first quiz question checks it.</p>
+  </div>
+
+  <h2>The instinct that wrecks most vaults</h2>
+
+  <p>You already use Obsidian. So you probably already have folders like <code>Work/</code>, <code>ProjectX/</code>, <code>Reading/</code> — organised by <em>topic</em>. This feels natural. It is also the single biggest reason permanent notes stop linking to each other.</p>
+
+  <p>Here's why: the moment a note about "quorum reads" lives inside <code>ProjectX/Database-Notes/</code>, it becomes <em>about ProjectX</em>. But the idea itself — read quorums as a tradeoff dial — is just as relevant to a completely different project six months from now. Folder-by-topic quietly tells every note "you belong to this one context," which is exactly backwards for a system meant to produce <em>new</em> combinations of old ideas.</p>
+
+  <blockquote>
+    "You shouldn't be using folders for organising by topic. Because you can use tags and parent tags." — Pamela Wang, <em>The Pragmatist's Guide to Zettelkasten Structure</em>
+  </blockquote>
+
+  <p>The fix isn't to abandon folders — it's to change what question they answer.</p>
+
+  <hr>
+
+  <h2>One principle, two jobs</h2>
+
+  <p style="font-family: var(--sans); font-weight: 600; font-size: 1.05rem; background: var(--accent-light); border: 1px solid #c5d8f5; border-radius: 8px; padding: 1rem 1.25rem;">
+    Folders answer <strong>"where does this belong in my workflow?"</strong><br>
+    Tags &amp; links answer <strong>"what is this about?"</strong>
+  </p>
+
+  <p>"Workflow" here just means: which of the three pipeline stages from Lesson 1 is this note in right now? That maps onto a deliberately tiny folder structure:</p>
+
+  <div class="tree">📁 Inbox/        <span class="annotation">fleeting — cleared within a day or two</span>
+📁 Sources/      <span class="annotation">literature — one note per source</span>
+📁 Notes/        <span class="annotation">permanent — flat, linked &amp; tagged, never sorted by topic</span>
+📁 Maps/         <span class="annotation">MOCs — hub notes, seeds for outputs</span></div>
+
+  <p>Four folders. Topic never appears in a folder name again — it lives entirely in tags and in the links between notes inside <code>Notes/</code>. If you already have topic folders from past use, you don't need to delete them today — just stop adding <em>new</em> permanent notes to them. New ones go flat into <code>Notes/</code>.</p>
+
+  <hr>
+
+  <h2>How each type lands</h2>
+
+  <div class="note-cards">
+
+    <div class="note-card">
+      <div class="note-card-header">
+        <span class="note-tag tag-fleeting">Fleeting</span>
+        <h3>→ Inbox/, no frontmatter</h3>
+      </div>
+      <p>Dump it and move on. Obsidian's built-in "created" date is all the metadata it needs — it won't be there long enough to need more.</p>
+    </div>
+
+    <div class="note-card">
+      <div class="note-card-header">
+        <span class="note-tag tag-literature">Literature</span>
+        <h3>→ Sources/, light frontmatter</h3>
+      </div>
+      <p>One note per source. A small frontmatter block records what the source <em>was</em>, so the body can focus on what it <em>said</em> — in your words.</p>
+      <pre>---
+type: literature
+source: "Designing Data-Intensive Applications"
+author: Martin Kleppmann
+tags: [distributed-systems]
+---</pre>
+    </div>
+
+    <div class="note-card">
+      <div class="note-card-header">
+        <span class="note-tag tag-permanent">Permanent</span>
+        <h3>→ Notes/, flat, titled as the claim</h3>
+      </div>
+      <p>No topic folder. The <strong>title is the idea</strong> — e.g. "Quorum reads as a tradeoff dial" — so it reads as a useful link from anywhere. Tags carry the subject area; <code>[[links]]</code> carry the relationships to other ideas.</p>
+      <pre>---
+type: permanent
+tags: [distributed-systems, tradeoffs]
+---</pre>
+    </div>
+
+  </div>
+
+  <hr>
+
+  <h2>The missing piece: Maps of Content</h2>
+
+  <p>Tags and links solve "what is this about" — but on their own they can leave dozens of permanent notes floating with no sense of which ones belong to an argument you're building. That's the job of a <strong>Map of Content (MOC)</strong>: a hub note that groups links to related permanent notes under headings.</p>
+
+  <p>This is the piece that connects directly to your goal of <em>shipping</em> something. Recall the pipeline from Lesson 1 — fleeting → literature → permanent → <strong>output</strong>. The MOC sits right at that last arrow. It's not a fifth note type with new rules; it's a permanent note whose job is to be a table of contents for a topic.</p>
+
+  <div class="moc-example"><span class="heading"># MOC: Distributed Systems Tradeoffs</span>
+
+<span class="heading">## Consistency</span>
+- <span class="link">[[Quorum reads as a tradeoff dial]]</span>
+- <span class="link">[[CAP theorem, in practice]]</span>
+
+<span class="heading">## Replication</span>
+- <span class="link">[[Leaderless replication]]</span>
+- <span class="link">[[Read-your-writes consistency]]</span>
+
+<span class="heading">## Possible outputs</span>
+- <span class="output">Article: "Your database's consistency setting is a dial, not a switch"</span></div>
+
+  <p>You don't build a MOC up front. You start one the second time you notice two permanent notes are circling the same theme — then keep adding to it as new notes arrive. When the "possible outputs" line under a MOC looks like something you could actually argue, that's your signal: stop collecting, start drafting.</p>
+
+  <a class="ref-link" href="../reference/vault-structure-cheatsheet.html">📄 Reference: Vault Structure &amp; Frontmatter cheat sheet — keep this open while you work</a>
+
+  <hr>
+
+  <h2>Retrieval practice</h2>
+
+  <div class="quiz">
+    <h2>Quiz — mixing old and new</h2>
+
+    <div class="quiz-question" id="q1">
+      <p class="quiz-q">1. Which note type from Lesson 1 is the one that gets dumped into Inbox/ with no frontmatter at all?</p>
+      <div class="quiz-options">
+        <button class="quiz-option" onclick="answer(this, 'q1', false)">A literature note</button>
+        <button class="quiz-option" onclick="answer(this, 'q1', false)">A permanent note</button>
+        <button class="quiz-option" onclick="answer(this, 'q1', true)">A fleeting note</button>
+        <button class="quiz-option" onclick="answer(this, 'q1', false)">A map of content</button>
+      </div>
+      <div class="quiz-feedback" id="q1-fb"></div>
+    </div>
+
+    <div class="quiz-question" id="q2">
+      <p class="quiz-q">2. In the structure this lesson recommends, what question should a folder name answer?</p>
+      <div class="quiz-options">
+        <button class="quiz-option" onclick="answer(this, 'q2', false)">What topic is this note about</button>
+        <button class="quiz-option" onclick="answer(this, 'q2', true)">What stage of the pipeline is this note in</button>
+        <button class="quiz-option" onclick="answer(this, 'q2', false)">Which project does this note belong to</button>
+        <button class="quiz-option" onclick="answer(this, 'q2', false)">When was this note last edited</button>
+      </div>
+      <div class="quiz-feedback" id="q2-fb"></div>
+    </div>
+
+    <div class="quiz-question" id="q3">
+      <p class="quiz-q">3. You write three permanent notes this month on three unrelated topics. Where do all three files live?</p>
+      <div class="quiz-options">
+        <button class="quiz-option" onclick="answer(this, 'q3', true)">Together in Notes/, distinguished only by tags and links</button>
+        <button class="quiz-option" onclick="answer(this, 'q3', false)">Each in its own topic folder inside Notes/</button>
+        <button class="quiz-option" onclick="answer(this, 'q3', false)">Together in Sources/, distinguished by author</button>
+        <button class="quiz-option" onclick="answer(this, 'q3', false)">Each in the Inbox/ until a project claims it</button>
+      </div>
+      <div class="quiz-feedback" id="q3-fb"></div>
+    </div>
+
+    <div class="quiz-question" id="q4">
+      <p class="quiz-q">4. Why does a Map of Content matter for your goal of producing articles from notes?</p>
+      <div class="quiz-options">
+        <button class="quiz-option" onclick="answer(this, 'q4', true)">It groups related permanent notes into a ready-made outline</button>
+        <button class="quiz-option" onclick="answer(this, 'q4', false)">It groups related fleeting notes into a finished article</button>
+        <button class="quiz-option" onclick="answer(this, 'q4', false)">It stores literature notes as a source bibliography</button>
+        <button class="quiz-option" onclick="answer(this, 'q4', false)">It renames tags into a searchable folder index</button>
+      </div>
+      <div class="quiz-feedback" id="q4-fb"></div>
+    </div>
+  </div>
+
+  <hr>
+
+  <h2>Primary source</h2>
+
+  <div class="source-box">
+    <div class="source-box-label">Recommended reading</div>
+    <strong><a href="https://actionablenotes.substack.com/p/the-pragmatists-guide-to-zettelkasten">The Pragmatist's Guide to Zettelkasten Structure — Pamela Wang</a></strong>
+    <p>Short, practical, and aimed at people producing written work — not academics. The folders-by-workflow-stage idea and the distinction between "log notes" (chronological) and "hub notes" (MOCs) both come from here. Read this before your next vault session.</p>
+  </div>
+
+  <h2>What's next</h2>
+
+  <p>Try this before the next lesson: pick <strong>one</strong> existing note in your vault — any note — and do three things: (1) decide which of the three types it actually is, (2) move it to the matching folder, (3) if it's a permanent note, give it a title that states the idea, not the topic. Don't reorganise everything — just one note, so the next lesson can build on a real example from your vault.</p>
+
+  <p>The next lesson will pick up from that one note and practise the hardest skill in this whole system: <em>distilling</em> — turning a literature note's "what the source said" into a permanent note's "what I now think."</p>
+
+  <div class="ask-teacher">
+    <strong>Questions?</strong> Ask your teacher (Claude Code) anything that's unclear — how to handle a note that seems to span two topics, whether to use Obsidian tags or nested tags, or how MOCs interact with Obsidian's graph view. Type your question in the terminal and run <code>/teach</code> again.
+  </div>
+
+  <div class="lesson-nav">
+    Lesson 2 of ? &nbsp;·&nbsp; <em>Effective Learning &amp; Note-Taking</em><br>
+    Previous: <a href="0001-three-note-types.html">Lesson 1 — The Three Note Types</a><br>
+    Reference: <a href="../reference/vault-structure-cheatsheet.html">Vault Structure &amp; Frontmatter cheat sheet</a>
+  </div>
+
+</div>
+
+<script>
+  const explanations = {
+    q1: {
+      correct: "Right — fleeting notes need no metadata at all. They're meant to be processed or discarded within a day or two, so any setup time is wasted.",
+      wrong: "The answer is a fleeting note. Literature and permanent notes both carry a little frontmatter (type, tags, source); fleeting notes are pure capture, with nothing to maintain."
+    },
+    q2: {
+      correct: "Exactly. Folders track pipeline stage (Inbox → Sources → Notes → Maps). Topic is handled entirely by tags and [[links]], which is what lets one idea connect across many unrelated projects.",
+      wrong: "Folders should answer 'what stage of the pipeline is this in', not topic, project, or date. Topic-based folders are the instinct this lesson is pushing back on — they trap ideas inside a single context."
+    },
+    q3: {
+      correct: "Yes — a flat Notes/ folder, with tags and links doing the organising. Three unrelated permanent notes can sit side by side and still each connect outward to their own topic via tags and MOCs.",
+      wrong: "They all live together in Notes/, flat — no topic subfolders. The whole point is that an idea isn't filed under one topic; tags and links let it belong to several at once."
+    },
+    q4: {
+      correct: "Right — a MOC is a permanent note whose job is to group other permanent notes by theme. Once enough notes sit under one heading, that heading is close to being an outline.",
+      wrong: "A MOC groups permanent notes (not fleeting or literature notes) into themed clusters. When a cluster gets dense enough, it reads like the outline of an article — that's the link to 'output' from Lesson 1's pipeline."
+    }
+  };
+
+  function answer(btn, questionId, isCorrect) {
+    const question = document.getElementById(questionId);
+    const buttons = question.querySelectorAll('.quiz-option');
+    const fb = document.getElementById(questionId + '-fb');
+
+    buttons.forEach(b => {
+      b.classList.add('disabled');
+      b.onclick = null;
+    });
+
+    if (isCorrect) {
+      btn.classList.add('correct');
+      fb.textContent = '✓ ' + explanations[questionId].correct;
+      fb.className = 'quiz-feedback correct';
+    } else {
+      btn.classList.add('wrong');
+      fb.textContent = '✗ ' + explanations[questionId].wrong;
+      fb.className = 'quiz-feedback wrong';
+    }
+  }
+</script>
+</body>
+</html>

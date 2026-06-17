@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reference — Vault Structure &amp; Frontmatter</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #faf9f7;
+      --ink: #1a1a18;
+      --ink-light: #555550;
+      --accent: #2a5caa;
+      --accent-light: #eef3fb;
+      --rule: #d8d5cf;
+      --tag-fleeting: #f5e9c8;
+      --tag-literature: #d6eaf0;
+      --tag-permanent: #dceedd;
+      --tag-moc: #e8d8f5;
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      --mono: 'Courier New', Courier, monospace;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 17px;
+      line-height: 1.65;
+      padding: 0 1rem;
+    }
+
+    .page {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 3rem 0 5rem;
+    }
+
+    .doc-meta {
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      font-weight: normal;
+      line-height: 1.25;
+      margin-bottom: 0.25rem;
+    }
+
+    .subtitle {
+      font-style: italic;
+      color: var(--ink-light);
+      margin-bottom: 2rem;
+      font-size: 1rem;
+    }
+
+    hr { border: none; border-top: 1px solid var(--rule); margin: 2rem 0; }
+
+    h2 {
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      margin: 2rem 0 0.75rem;
+    }
+
+    h2:first-of-type { margin-top: 0; }
+
+    p { margin-bottom: 1rem; }
+
+    a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    a:hover { text-decoration-thickness: 2px; }
+
+    .principle {
+      font-family: var(--sans);
+      font-size: 1.05rem;
+      font-weight: 600;
+      background: var(--accent-light);
+      border: 1px solid #c5d8f5;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+
+    .principle .who { display: block; font-size: 0.75rem; font-weight: 400; color: var(--ink-light); margin-top: 0.4rem; text-transform: none; letter-spacing: 0; }
+
+    /* ── Folder tree ── */
+    .tree {
+      font-family: var(--mono);
+      font-size: 0.88rem;
+      background: #fff;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 1rem 1.25rem;
+      line-height: 1.9;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .tree .annotation {
+      font-family: var(--sans);
+      color: var(--ink-light);
+      font-style: italic;
+    }
+
+    .tree .fleeting { color: #8a6d00; }
+    .tree .literature { color: #1a4a5c; }
+    .tree .permanent { color: #1e4d20; }
+    .tree .moc { color: #4a1a6b; }
+
+    /* ── Frontmatter cards ── */
+    .fm-grid {
+      display: grid;
+      gap: 1rem;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .fm-card {
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .fm-card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .note-tag {
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.5rem;
+      border-radius: 3px;
+    }
+
+    .tag-fleeting { background: var(--tag-fleeting); color: #6b5000; }
+    .tag-literature { background: var(--tag-literature); color: #1a4a5c; }
+    .tag-permanent { background: var(--tag-permanent); color: #1e4d20; }
+    .tag-moc { background: var(--tag-moc); color: #3d1a5c; }
+
+    .fm-card-header span.folder {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--ink-light);
+    }
+
+    .fm-card pre {
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      padding: 0.9rem 1rem;
+      line-height: 1.6;
+      overflow-x: auto;
+      color: var(--ink);
+    }
+
+    .fm-card .note {
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      color: var(--ink-light);
+      padding: 0 1rem 0.9rem;
+      line-height: 1.5;
+    }
+
+    /* ── MOC example ── */
+    .moc-example {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      background: #fff;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 1rem 1.25rem;
+      line-height: 1.8;
+      white-space: pre-wrap;
+      margin-bottom: 1rem;
+    }
+
+    .moc-example .heading { color: var(--accent); font-weight: bold; }
+    .moc-example .link { color: #1e4d20; }
+    .moc-example .output { color: #6b5000; }
+
+    /* ── Checklist ── */
+    .checklist {
+      list-style: none;
+      margin: 0.5rem 0 1.5rem;
+    }
+
+    .checklist li {
+      font-family: var(--sans);
+      font-size: 0.92rem;
+      padding: 0.5rem 0;
+      padding-left: 1.8rem;
+      position: relative;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .checklist li:last-child { border-bottom: none; }
+
+    .checklist li::before {
+      content: "☐";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 1.1rem;
+    }
+
+    /* ── Source ── */
+    .source-box {
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 1rem 1.25rem;
+      background: #fff;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+      color: var(--ink-light);
+    }
+
+    .source-box strong { color: var(--ink); }
+
+    .doc-nav {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule);
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      color: var(--ink-light);
+    }
+
+    @media print {
+      body { font-size: 13px; }
+      .page { padding: 1rem 0; }
+      a { color: var(--ink); text-decoration: none; border-bottom: 1px dotted var(--ink-light); }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <p class="doc-meta">Reference &nbsp;·&nbsp; Effective Learning &amp; Note-Taking</p>
+  <h1>Vault Structure &amp; Frontmatter</h1>
+  <p class="subtitle">A printable cheat sheet for where notes live and how they're tagged. Companion to <a href="../lessons/0002-obsidian-vault-structure.html">Lesson 2</a>.</p>
+
+  <div class="principle">
+    Folders answer <strong>"where does this belong in my workflow?"</strong><br>
+    Tags &amp; links answer <strong>"what is this about?"</strong>
+    <span class="who">— adapted from Pamela Wang, <a href="https://actionablenotes.substack.com/p/the-pragmatists-guide-to-zettelkasten">The Pragmatist's Guide to Zettelkasten Structure</a></span>
+  </div>
+
+  <h2>Minimal folder structure</h2>
+
+  <div class="tree">📁 Inbox/        <span class="annotation">fleeting — cleared within a day or two</span>
+📁 Sources/      <span class="annotation">literature — one note per source</span>
+📁 Notes/        <span class="annotation">permanent — flat, linked &amp; tagged, never sorted by topic</span>
+📁 Maps/         <span class="annotation">MOCs — hub notes, seeds for outputs</span></div>
+
+  <p>That's it. Four folders, organised by <em>stage in the pipeline</em> — not by subject. A note about "API rate limiting" and a note about "team retrospectives" can sit side by side in <code>Notes/</code>, connected only by links and tags.</p>
+
+  <hr>
+
+  <h2>Frontmatter templates</h2>
+
+  <div class="fm-grid">
+
+    <div class="fm-card">
+      <div class="fm-card-header">
+        <span class="note-tag tag-fleeting">Fleeting</span>
+        <span class="folder">Inbox/</span>
+      </div>
+      <div class="note">No frontmatter needed. Obsidian's built-in created date is enough — the note won't live long.</div>
+    </div>
+
+    <div class="fm-card">
+      <div class="fm-card-header">
+        <span class="note-tag tag-literature">Literature</span>
+        <span class="folder">Sources/</span>
+      </div>
+      <pre>---
+type: literature
+source: "Designing Data-Intensive Applications"
+author: Martin Kleppmann
+source-type: book
+tags: [distributed-systems]
+---</pre>
+      <div class="note">One file per source. The body holds claims in <em>your</em> words, each one a candidate for a permanent note.</div>
+    </div>
+
+    <div class="fm-card">
+      <div class="fm-card-header">
+        <span class="note-tag tag-permanent">Permanent</span>
+        <span class="folder">Notes/</span>
+      </div>
+      <pre>---
+type: permanent
+tags: [distributed-systems, tradeoffs]
+---</pre>
+      <div class="note">Title <em>is</em> the claim (e.g. "Quorum reads as a tradeoff dial"), per Andy Matuschak's "notes as APIs" — the title alone should be useful when linked from elsewhere. Tags carry the topic; links carry the relationships.</div>
+    </div>
+
+    <div class="fm-card">
+      <div class="fm-card-header">
+        <span class="note-tag tag-moc">MOC</span>
+        <span class="folder">Maps/</span>
+      </div>
+      <pre>---
+type: moc
+tags: [moc]
+---</pre>
+      <div class="note">A hub note: grouped links to permanent notes, plus a running list of possible outputs they could feed.</div>
+    </div>
+
+  </div>
+
+  <hr>
+
+  <h2>MOC pattern</h2>
+
+  <div class="moc-example"><span class="heading"># MOC: Distributed Systems Tradeoffs</span>
+
+<span class="heading">## Consistency</span>
+- <span class="link">[[Quorum reads as a tradeoff dial]]</span>
+- <span class="link">[[CAP theorem, in practice]]</span>
+
+<span class="heading">## Replication</span>
+- <span class="link">[[Leaderless replication]]</span>
+- <span class="link">[[Read-your-writes consistency]]</span>
+
+<span class="heading">## Possible outputs</span>
+- <span class="output">Article: "Your database's consistency setting is a dial, not a switch"</span>
+- <span class="output">Internal doc: "Replication tradeoffs for the new service"</span></div>
+
+  <p>When a "Possible outputs" line has enough linked notes under it to argue a point, that's the signal to start writing — the MOC <em>is</em> the outline.</p>
+
+  <hr>
+
+  <h2>Working checklist</h2>
+
+  <ul class="checklist">
+    <li>New idea while reading/in a meeting → <code>Inbox/</code>, no frontmatter, process within 24–48h</li>
+    <li>Processing a source → one literature note in <code>Sources/</code>, claims written in your own words</li>
+    <li>A claim worth keeping → its own permanent note in <code>Notes/</code>, titled as the claim itself</li>
+    <li>Every permanent note links to ≥1 other permanent note or a MOC — an unlinked note is a dead end</li>
+    <li>When a MOC's "possible outputs" line looks arguable, start drafting</li>
+  </ul>
+
+  <div class="source-box">
+    <strong>Primary source:</strong> Pamela Wang, <a href="https://actionablenotes.substack.com/p/the-pragmatists-guide-to-zettelkasten">The Pragmatist's Guide to Zettelkasten Structure</a> — folders-by-workflow-stage, hub notes vs. log notes.<br>
+    <strong>Naming convention:</strong> Andy Matuschak, <a href="https://notes.andymatuschak.org/Evergreen_notes">Evergreen Notes</a> — concept-oriented titles.
+  </div>
+
+  <div class="doc-nav">
+    Back to <a href="../lessons/0002-obsidian-vault-structure.html">Lesson 2 — Mapping the Three Types onto Obsidian</a>
+  </div>
+
+</div>
+</body>
+</html>

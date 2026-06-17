@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 1 — The Three Note Types</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #faf9f7;
+      --ink: #1a1a18;
+      --ink-light: #555550;
+      --accent: #2a5caa;
+      --accent-light: #eef3fb;
+      --rule: #d8d5cf;
+      --success-bg: #eef6ee;
+      --success: #2d6a2d;
+      --error-bg: #fdeeed;
+      --error: #8b1a1a;
+      --tag-fleeting: #f5e9c8;
+      --tag-literature: #d6eaf0;
+      --tag-permanent: #dceedd;
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      --mono: 'Courier New', Courier, monospace;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 18px;
+      line-height: 1.75;
+      padding: 0 1rem;
+    }
+
+    .page {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 4rem 0 6rem;
+    }
+
+    /* ── Header ── */
+    .lesson-meta {
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: normal;
+      line-height: 1.25;
+      margin-bottom: 0.25rem;
+    }
+
+    .subtitle {
+      font-style: italic;
+      color: var(--ink-light);
+      margin-bottom: 2.5rem;
+      font-size: 1.05rem;
+    }
+
+    hr { border: none; border-top: 1px solid var(--rule); margin: 2.5rem 0; }
+
+    /* ── Typography ── */
+    h2 {
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      margin: 2.5rem 0 0.75rem;
+    }
+
+    p { margin-bottom: 1.25rem; }
+
+    a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    a:hover { text-decoration-thickness: 2px; }
+
+    /* ── Pull quote ── */
+    blockquote {
+      border-left: 3px solid var(--accent);
+      margin: 1.75rem 0;
+      padding: 0.5rem 0 0.5rem 1.25rem;
+      color: var(--ink-light);
+      font-style: italic;
+    }
+
+    /* ── Note type cards ── */
+    .note-cards {
+      display: grid;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .note-card {
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 1.1rem 1.25rem;
+      background: #fff;
+    }
+
+    .note-card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .note-tag {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.5rem;
+      border-radius: 3px;
+    }
+
+    .tag-fleeting { background: var(--tag-fleeting); color: #6b5000; }
+    .tag-literature { background: var(--tag-literature); color: #1a4a5c; }
+    .tag-permanent { background: var(--tag-permanent); color: #1e4d20; }
+
+    .note-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: var(--sans);
+    }
+
+    .note-card p {
+      font-size: 0.92rem;
+      color: var(--ink-light);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .note-card .example {
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      font-family: var(--mono);
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 0.5rem 0.75rem;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    /* ── Flow diagram ── */
+    .flow {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 1.5rem 0;
+      flex-wrap: wrap;
+    }
+
+    .flow-step {
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.4rem 0.8rem;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .flow-arrow {
+      font-family: var(--sans);
+      color: var(--ink-light);
+      font-size: 1rem;
+    }
+
+    /* ── Quiz ── */
+    .quiz {
+      background: var(--accent-light);
+      border: 1px solid #c5d8f5;
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .quiz h2 {
+      color: var(--accent);
+      margin-top: 0;
+    }
+
+    .quiz-question {
+      margin-bottom: 1.5rem;
+    }
+
+    .quiz-question:last-of-type { margin-bottom: 0; }
+
+    .quiz-q {
+      font-family: var(--sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      color: var(--ink);
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 0.4rem;
+    }
+
+    .quiz-option {
+      display: block;
+      font-family: var(--sans);
+      font-size: 0.88rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 5px;
+      border: 1px solid #c5d8f5;
+      background: #fff;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.12s, border-color 0.12s;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .quiz-option:hover { background: #e3edfb; border-color: var(--accent); }
+
+    .quiz-option.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+      font-weight: 600;
+      cursor: default;
+    }
+
+    .quiz-option.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+      cursor: default;
+    }
+
+    .quiz-option.disabled { cursor: default; }
+
+    .quiz-feedback {
+      display: none;
+      margin-top: 0.6rem;
+      font-family: var(--sans);
+      font-size: 0.84rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 4px;
+    }
+
+    .quiz-feedback.correct {
+      display: block;
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .quiz-feedback.wrong {
+      display: block;
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    /* ── Primary source box ── */
+    .source-box {
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 1.1rem 1.25rem;
+      background: #fff;
+      margin: 1.5rem 0;
+    }
+
+    .source-box-label {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      margin-bottom: 0.4rem;
+    }
+
+    .source-box p { font-size: 0.9rem; color: var(--ink-light); margin: 0.3rem 0 0; line-height: 1.55; }
+
+    /* ── Ask the teacher ── */
+    .ask-teacher {
+      background: #fff8ec;
+      border: 1px solid #e8d8a8;
+      border-radius: 6px;
+      padding: 1rem 1.25rem;
+      margin: 2rem 0 0;
+      font-family: var(--sans);
+      font-size: 0.88rem;
+      color: #5c4a00;
+    }
+
+    .ask-teacher strong { color: #3a2f00; }
+
+    /* ── Footer nav ── */
+    .lesson-nav {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule);
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      color: var(--ink-light);
+    }
+
+    @media print {
+      .quiz-option:hover { background: #fff; border-color: #c5d8f5; }
+      body { font-size: 14px; }
+      .page { padding: 1rem 0; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <p class="lesson-meta">Lesson 1 of ? &nbsp;·&nbsp; Effective Learning &amp; Note-Taking</p>
+  <h1>The Three Note Types</h1>
+  <p class="subtitle">Why your notes don't lead to outputs — and the one shift that fixes it.</p>
+
+  <hr>
+
+  <h2>The problem with most notes</h2>
+
+  <p>Most professionals take notes in one of two ways: they either write nothing (relying on memory), or they copy large chunks of text into a document that is never opened again. Neither leads to outputs.</p>
+
+  <p>The core issue is that <strong>capture and thinking are treated as the same act</strong>. You read something, you paste it somewhere, and you assume the thinking has happened. It hasn't.</p>
+
+  <blockquote>
+    "Writing is not the outcome of thinking, it is the medium through which thinking happens." — Sönke Ahrens, <em>How to Take Smart Notes</em>
+  </blockquote>
+
+  <p>The Zettelkasten method (from the German: <em>Zettel</em> = slip of paper, <em>Kasten</em> = box) was developed by sociologist Niklas Luhmann, who used it to publish over 70 books and 400 articles. Its key insight: <strong>notes are not storage. They are the first draft of everything you will ever write.</strong></p>
+
+  <hr>
+
+  <h2>The three note types</h2>
+
+  <p>Every note you write belongs to one of three types. The types are not categories — they are <em>stages in a pipeline</em>. Information moves from one to the next, and it is only at the final stage that it becomes useful.</p>
+
+  <div class="note-cards">
+
+    <div class="note-card">
+      <div class="note-card-header">
+        <span class="note-tag tag-fleeting">1 — Fleeting</span>
+        <h3>Capture anything, immediately</h3>
+      </div>
+      <p>A quick capture of a thought, an idea from a meeting, a passage that caught your attention. Meant to be processed within a day or two, then <strong>discarded or promoted</strong>. Never a permanent home.</p>
+      <div class="example">📱 "API rate limiting — exponential backoff is interesting here, look into it"</div>
+    </div>
+
+    <div class="note-card">
+      <div class="note-card-header">
+        <span class="note-tag tag-literature">2 — Literature</span>
+        <h3>What a source says, in your words</h3>
+      </div>
+      <p>Notes about a specific source (book, article, talk). Written <strong>in your own words</strong>, not copy-paste. Include a reference back to the source. These capture what you understood — not what the author wrote.</p>
+      <div class="example">📖 On "Designing Data-Intensive Applications" ch.5:<br>
+      "Leaderless replication uses quorums (w+r &gt; n) to ensure reads always overlap with at least one recent write. Doesn't guarantee strong consistency — just eventual. Source: Kleppmann p.180"</div>
+    </div>
+
+    <div class="note-card">
+      <div class="note-card-header">
+        <span class="note-tag tag-permanent">3 — Permanent</span>
+        <h3>One idea, your own thinking, for keeps</h3>
+      </div>
+      <p>The atomic unit of knowledge. <strong>One idea per note.</strong> Written as if for a future reader (even if that's just future-you). Connected to other permanent notes via links. These never get deleted — they accumulate into your thinking over years.</p>
+      <div class="example">📝 "Quorum reads as a tradeoff dial<br>
+      Increasing r (read quorum) improves consistency at the cost of read latency. The 'right' value depends on whether stale reads are acceptable in the domain. [[Leaderless replication]] [[CAP theorem]] [[Consistency vs availability]]"</div>
+    </div>
+
+  </div>
+
+  <hr>
+
+  <h2>The pipeline</h2>
+
+  <p>The real power is in the transformation between types. Most people stop at literature notes — they capture the source but never distill the idea. The permanent note is where <em>your</em> thinking happens.</p>
+
+  <div class="flow">
+    <span class="flow-step tag-fleeting" style="background:var(--tag-fleeting); color:#6b5000;">Fleeting note</span>
+    <span class="flow-arrow">→ process within 24h →</span>
+    <span class="flow-step tag-literature" style="background:var(--tag-literature); color:#1a4a5c;">Literature note</span>
+    <span class="flow-arrow">→ distil the idea →</span>
+    <span class="flow-step tag-permanent" style="background:var(--tag-permanent); color:#1e4d20;">Permanent note</span>
+    <span class="flow-arrow">→ link + accumulate →</span>
+    <span class="flow-step" style="background:#e8d8f5; color:#3d1a5c; border-radius:4px; font-family:var(--sans); font-size:0.82rem; font-weight:600; padding:0.4rem 0.8rem;">Output</span>
+  </div>
+
+  <p>When you need to write an article or an internal document, you don't start with a blank page. You <em>assemble</em> it from permanent notes that are already written in coherent sentences, already linked to evidence, already connected to related ideas.</p>
+
+  <p>The slip-box writes first drafts for you — because you have been writing them one atomic note at a time.</p>
+
+  <hr>
+
+  <h2>Retrieval practice</h2>
+
+  <div class="quiz">
+    <h2>Quiz — don't scroll up</h2>
+
+    <div class="quiz-question" id="q1">
+      <p class="quiz-q">1. You're in a meeting and someone mentions a technique worth investigating. Which note type do you reach for first?</p>
+      <div class="quiz-options">
+        <button class="quiz-option" onclick="answer(this, 'q1', false)">A permanent note — write the idea in your own words immediately</button>
+        <button class="quiz-option" onclick="answer(this, 'q1', true)">A fleeting note — capture it fast, process it later today</button>
+        <button class="quiz-option" onclick="answer(this, 'q1', false)">A literature note — annotate the meeting transcript</button>
+        <button class="quiz-option" onclick="answer(this, 'q1', false)">No note — rely on memory until you find the right source</button>
+      </div>
+      <div class="quiz-feedback" id="q1-fb"></div>
+    </div>
+
+    <div class="quiz-question" id="q2">
+      <p class="quiz-q">2. What is the critical difference between a literature note and a permanent note?</p>
+      <div class="quiz-options">
+        <button class="quiz-option" onclick="answer(this, 'q2', false)">A literature note is longer and more detailed than a permanent note</button>
+        <button class="quiz-option" onclick="answer(this, 'q2', false)">A literature note is stored in a separate folder outside Obsidian</button>
+        <button class="quiz-option" onclick="answer(this, 'q2', true)">A literature note records what a source said; a permanent note captures your own idea</button>
+        <button class="quiz-option" onclick="answer(this, 'q2', false)">A permanent note always quotes from a single primary source directly</button>
+      </div>
+      <div class="quiz-feedback" id="q2-fb"></div>
+    </div>
+
+    <div class="quiz-question" id="q3">
+      <p class="quiz-q">3. How many ideas should a permanent note contain?</p>
+      <div class="quiz-options">
+        <button class="quiz-option" onclick="answer(this, 'q3', false)">As many as fit on one page — density makes review efficient</button>
+        <button class="quiz-option" onclick="answer(this, 'q3', true)">Exactly one — so it can link freely to any other note that shares the idea</button>
+        <button class="quiz-option" onclick="answer(this, 'q3', false)">One per source — one note per book chapter or article</button>
+        <button class="quiz-option" onclick="answer(this, 'q3', false)">Three to five — enough to form a coherent argument on their own</button>
+      </div>
+      <div class="quiz-feedback" id="q3-fb"></div>
+    </div>
+
+    <div class="quiz-question" id="q4">
+      <p class="quiz-q">4. Luhmann's productivity — 70 books, 400 articles — is attributed to his Zettelkasten primarily because…</p>
+      <div class="quiz-options">
+        <button class="quiz-option" onclick="answer(this, 'q4', false)">He wrote very fast and revised nothing before publishing</button>
+        <button class="quiz-option" onclick="answer(this, 'q4', false)">He outsourced literature review to research assistants</button>
+        <button class="quiz-option" onclick="answer(this, 'q4', true)">Permanent notes accumulated until they assembled themselves into first drafts</button>
+        <button class="quiz-option" onclick="answer(this, 'q4', false)">He kept all notes in a linear journal and reread it each morning</button>
+      </div>
+      <div class="quiz-feedback" id="q4-fb"></div>
+    </div>
+  </div>
+
+  <hr>
+
+  <h2>Primary source</h2>
+
+  <div class="source-box">
+    <div class="source-box-label">Recommended reading</div>
+    <strong><a href="https://www.soenkeahrens.de/en/takesmartnotes">How to Take Smart Notes — Sönke Ahrens</a></strong>
+    <p>The definitive practical guide to this method. Chapter 2 and 3 cover the three note types in detail. It's short (under 200 pages) and every chapter maps directly to what you'll be building in Obsidian. Start here if you read only one thing.</p>
+  </div>
+
+  <h2>What's next</h2>
+
+  <p>Now that you have the mental model, the next lesson will map these three types onto your Obsidian vault — how to structure folders (or not), what frontmatter to use, and how to wire up the permanent note as the engine of your knowledge base.</p>
+
+  <div class="ask-teacher">
+    <strong>Questions?</strong> Ask your teacher (Claude Code) anything that's unclear — why atomicity matters, how to handle notes that span multiple ideas, or how this changes how you read. Type your question in the terminal and run <code>/teach</code> again.
+  </div>
+
+  <div class="lesson-nav">
+    Lesson 1 of ? &nbsp;·&nbsp; <em>Effective Learning &amp; Note-Taking</em><br>
+    Next: <a href="0002-obsidian-vault-structure.html">Lesson 2 — Mapping the Three Types onto Obsidian</a>
+  </div>
+
+</div>
+
+<script>
+  const explanations = {
+    q1: {
+      correct: "Right — fleeting notes are for fast capture in the moment. The only rule is: process it within a day, then let it go.",
+      wrong: "The right answer is a fleeting note. In-the-moment capture must be frictionless. You distil it into a permanent note later — not while the meeting is happening."
+    },
+    q2: {
+      correct: "Exactly. A literature note records the source's idea (in your words). A permanent note records your idea — sparked by the source, but now disconnected from it.",
+      wrong: "The key difference is ownership. A literature note is about what the source said. A permanent note is your own thought — which may synthesise several sources."
+    },
+    q3: {
+      correct: "One idea only. Atomic notes are reusable — a note about 'quorum reads' can link to distributed systems, consistency tradeoffs, and API design simultaneously.",
+      wrong: "One idea per note. The discipline of atomicity is what makes notes linkable across contexts. A note with five ideas can only live in one place."
+    },
+    q4: {
+      correct: "Yes — the slip-box became a writing partner. By the time Luhmann wanted to write on a topic, the notes had already formed an argument.",
+      wrong: "The answer is that permanent notes accumulate into drafts. Writing is not a separate stage — it's what you've been doing every time you add a permanent note."
+    }
+  };
+
+  function answer(btn, questionId, isCorrect) {
+    const question = document.getElementById(questionId);
+    const buttons = question.querySelectorAll('.quiz-option');
+    const fb = document.getElementById(questionId + '-fb');
+
+    buttons.forEach(b => {
+      b.classList.add('disabled');
+      b.onclick = null;
+    });
+
+    if (isCorrect) {
+      btn.classList.add('correct');
+      fb.textContent = '✓ ' + explanations[questionId].correct;
+      fb.className = 'quiz-feedback correct';
+    } else {
+      btn.classList.add('wrong');
+      fb.textContent = '✗ ' + explanations[questionId].wrong;
+      fb.className = 'quiz-feedback wrong';
+      // highlight the correct answer
+      buttons.forEach(b => {
+        b.onclick_backup = b.onclick;
+      });
+    }
+  }
+</script>
+</body>
+</html>
